@@ -15,6 +15,12 @@ class Base(DeclarativeBase):
 
 def make_engine(url: str | None = None):
     database_url = url or get_settings().database_url
+    # Render/Railway/Heroku often supply postgres:// or postgresql://.
+    # Normalize to SQLAlchemy's psycopg (v3) driver so deployments work cleanly.
+    if database_url.startswith("postgres://"):
+        database_url = "postgresql+psycopg://" + database_url[len("postgres://"):]
+    elif database_url.startswith("postgresql://"):
+        database_url = "postgresql+psycopg://" + database_url[len("postgresql://"):]
     kwargs: dict = {"pool_pre_ping": True}
     if database_url.startswith("sqlite"):
         kwargs["connect_args"] = {"check_same_thread": False}

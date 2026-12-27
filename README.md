@@ -68,14 +68,6 @@ Open `http://localhost:5173`. Click **Load Pilot Demo Data** (offline pack) or *
 - **Frontend:** Deploy `frontend/` on Vercel ([frontend/vercel.json](frontend/vercel.json) included for SPA rewrites) with `VITE_API_BASE_URL=https://your-backend-url`.
 - Full guide: [docs/deployment.md](docs/deployment.md).
 
-## 20-Minute Walkthrough Script (Demo Guide)
-
-1. **0:00–2:00 — Problem & Discovery:** Explain 18% COD NDRs, ₹150–₹200 RTO cost, 35% manual reach, and show [docs/discovery.md](docs/discovery.md).
-2. **2:00–5:00 — Architecture & Safety:** Walk through the Mermaid diagram in [ARCHITECTURE.md](ARCHITECTURE.md) — emphasize *"AI proposes JSON, backend enforces rules & ledger."*
-3. **5:00–10:00 — Live Dashboard & Chat Demo:** Load data on **Overview**, filter **Shipments** by high RTO risk, open **Pilot Chat**, test Hinglish reschedule + confirmation, invalid 5-digit PIN vs unserviceable PIN (`999999`), `STOP` opt-out, discount block, and **Take Over → Release**.
-4. **10:00–13:00 — Differentiators:** Open **Simulator & Eval** to live-test Hindi/Tamil/PII redaction preview (zero TMS writes) and run the 300-sample **Evaluation Lab**.
-5. **13:00–16:00 — Reliability & Idempotency:** Show **Write Ledger** (UUID `Idempotency-Key`), **Audit & Safety Logs**, and explain lost-response reconciliation in `ledger.py`.
-6. **16:00–20:00 — Eval API, Deployment & Q&A:** Show `GET /api/health`, `/api/eval/*` contract gated by `ENABLE_EVAL_API`, pytest results, and deployment setup.
 
 ## Documentation
 

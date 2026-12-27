@@ -180,8 +180,8 @@ export default function App() {
           <div>TMS: {health?.tms_configured ? "Configured" : "Not configured"}</div>
           <div>AI: {health?.gemini_configured ? "Gemini + fallback" : "Deterministic fallback"}</div>
           <div className="pt-1 border-t border-slate-100">
-            <label htmlFor="ops-key" className="block text-[10px] font-medium uppercase tracking-wide text-slate-400 mb-1">
-              Operator Key (optional)
+            <label htmlFor="ops-key" className="block text-[10px] font-medium uppercase tracking-wide text-slate-500 mb-1">
+              Operator Key (Demo / Ops)
             </label>
             <input
               id="ops-key"
@@ -191,9 +191,12 @@ export default function App() {
                 setOpKey(e.target.value);
                 setOperatorKey(e.target.value);
               }}
-              placeholder="X-Operator-Key"
+              placeholder="Paste X-Operator-Key"
               className="w-full rounded border border-slate-200 bg-slate-50 px-2 py-1 text-[11px] text-slate-700 focus:border-indigo-500 focus:outline-none"
             />
+            <p className="mt-1 text-[10px] text-slate-400">
+              {opKey ? "Key saved for this tab." : "Unlocks Sync, Takeover, Brands & Eval Lab."}
+            </p>
           </div>
         </div>
       </aside>

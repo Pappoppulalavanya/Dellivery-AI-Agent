@@ -5,6 +5,7 @@ export interface HealthStatus {
   llm_provider: string;
   gemini_configured: boolean;
   eval_api_enabled: boolean;
+  public_demo_mode?: boolean;
   database: string;
 }
 

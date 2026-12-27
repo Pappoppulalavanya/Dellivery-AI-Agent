@@ -98,13 +98,16 @@ def health(request: Request):
         "database": database,
         "eval_api": bool(settings.enable_eval_api),
         "operator_auth_configured": bool(settings.operator_api_key),
+        "public_demo_mode": bool(settings.public_demo_mode),
         "llm_provider": provider,
         "tms_configured": bool(settings.tms_api_key),
     }
 
 
-def _require_operator(request: Request) -> None:
+def _require_operator(request: Request, *, allow_public_demo: bool = False) -> None:
     settings = request.app.state.settings
+    if allow_public_demo and settings.public_demo_mode:
+        return
     expected = (settings.operator_api_key or "").strip()
     is_prod = (settings.environment or "development").strip().lower() == "production"
     if not expected:
@@ -347,7 +350,7 @@ async def post_message(conversation_id: str, body: MessageIn, request: Request, 
             raise HTTPException(404, "Conversation not found")
         service = service_for(request)
         if author == "human":
-            _require_operator(request)
+            _require_operator(request, allow_public_demo=True)
             message = service.post_human(db, conversation_id, body.text)
             return {"messages": [{"text": message.text, "role": "human"}]}
         try:
@@ -361,7 +364,7 @@ async def post_message(conversation_id: str, body: MessageIn, request: Request, 
 
 @router.post("/conversations/{conversation_id}/takeover")
 def takeover(conversation_id: str, request: Request):
-    _require_operator(request)
+    _require_operator(request, allow_public_demo=True)
     db = db_session(request)
     try:
         try:
@@ -375,7 +378,7 @@ def takeover(conversation_id: str, request: Request):
 
 @router.post("/conversations/{conversation_id}/release")
 def release(conversation_id: str, request: Request):
-    _require_operator(request)
+    _require_operator(request, allow_public_demo=True)
     db = db_session(request)
     try:
         try:
@@ -394,7 +397,7 @@ class DecisionIn(BaseModel):
 @router.post("/conversations/{conversation_id}/decision")
 async def human_decision(conversation_id: str, body: DecisionIn, request: Request):
     """Human-in-the-loop approval or rejection of a pending AI decision."""
-    _require_operator(request)
+    _require_operator(request, allow_public_demo=True)
     db = db_session(request)
     try:
         if db.get(Conversation, conversation_id) is None:
@@ -559,7 +562,7 @@ async def run_eval_lab(request: Request, body: EvalRunIn | None = None):
     Deterministic and Gemini results are ALWAYS returned in separate sections so
     offline rule scores are never misrepresented as live Gemini scores.
     """
-    _require_operator(request)
+    _require_operator(request, allow_public_demo=True)
     from pathlib import Path
     from app.eval.harness import evaluate, load_samples
 
@@ -698,7 +701,7 @@ def list_operations(request: Request, limit: int = 100):
 
 @router.post("/demo/seed")
 def demo_seed(request: Request, payload: dict | None = None):
-    _require_operator(request)
+    _require_operator(request, allow_public_demo=True)
     import json
     from pathlib import Path
 

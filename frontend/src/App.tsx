@@ -195,7 +195,11 @@ export default function App() {
               className="w-full rounded border border-slate-200 bg-slate-50 px-2 py-1 text-[11px] text-slate-700 focus:border-indigo-500 focus:outline-none"
             />
             <p className="mt-1 text-[10px] text-slate-400">
-              {opKey ? "Key saved for this tab." : "Unlocks Sync, Takeover, Brands & Eval Lab."}
+              {opKey
+                ? "Key saved for this tab."
+                : health?.public_demo_mode
+                ? "Public demo active (Load Demo, Chat, Takeover & Eval open). Key needed for TMS Sync & Brand edits."
+                : "Unlocks Sync, Takeover, Brands & Eval Lab."}
             </p>
           </div>
         </div>

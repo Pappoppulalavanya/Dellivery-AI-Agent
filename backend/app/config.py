@@ -18,7 +18,8 @@ class Settings(BaseSettings):
     gemini_api_key: str = ""
     gemini_model: str = "gemini-3.8-flash"
     confidence_escalation_threshold: float = 0.55
-    operator_api_key: str = ""  # Optional X-Operator-Key auth when set
+    operator_api_key: str = ""  # Required in production unless public_demo_mode allows safe demo actions
+    public_demo_mode: bool = False  # Set true ONLY for public judge walkthrough deployments
     cors_origins: str = "http://localhost:5173,http://127.0.0.1:5173"
     log_level: str = "INFO"
     ops_desk_name: str = "Dellivery NDR desk"

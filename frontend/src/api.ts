@@ -157,6 +157,7 @@ export const api = {
       llm_provider: String(h.llm_provider || "deterministic"),
       gemini_configured: Boolean(h.gemini_configured ?? h.llm_provider === "gemini"),
       eval_api_enabled: Boolean(h.eval_api_enabled ?? h.eval_api),
+      public_demo_mode: Boolean(h.public_demo_mode),
       database: String(h.database === "ok" ? "sqlite" : h.database || "sqlite"),
     };
   },

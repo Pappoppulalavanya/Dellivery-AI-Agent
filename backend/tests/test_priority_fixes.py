@@ -143,6 +143,29 @@ def test_production_operator_auth_fails_closed_when_key_missing():
     assert client.post("/api/reminders/send").status_code == 503
 
 
+def test_public_demo_mode_opens_safe_walkthrough_but_keeps_admin_routes_locked():
+    cfg = Settings(
+        environment="production",
+        database_url="sqlite:///:memory:",
+        tms_api_key="server-key",
+        operator_api_key="ops-secret",
+        public_demo_mode=True,
+        llm_provider="deterministic",
+    )
+    app = create_app(settings=cfg)
+    client = TestClient(app)
+    assert client.get("/api/health").json()["public_demo_mode"] is True
+
+    # Safe walkthrough actions work with NO key for judges
+    assert client.post("/api/demo/seed", json={"limit": 3}).status_code == 200
+    assert client.post("/api/eval/run", json={"limit": 10}).status_code == 200
+
+    # External TMS sync, brand config edits, and bulk reminders STILL require X-Operator-Key!
+    assert client.post("/api/sync").status_code == 401
+    assert client.patch("/api/brands/1", json={"tone": "x"}).status_code == 401
+    assert client.post("/api/reminders/send").status_code == 401
+
+
 def test_eval_lab_separates_deterministic_and_gemini_and_computes_entity_accuracy():
     cfg = Settings(
         environment="test",
